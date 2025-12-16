@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About Me — Riverside High School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="AboutMe.css">
+</head>
+<body>
+<main class="container">
+<header class="card">
+<div class="avatar" aria-hidden="true">YR</div>
+<div style="flex:1">
+<h1>Hi — I'm a Riverside High sophomore</h1>
+<p class="lead">14 years old • Riverside High School — Sophomore</p>
+<div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+<div class="tags">
+<span class="tag">Math &amp; Science</span>
+<span class="tag">Archery Team</span>
+<span class="tag">Hunting</span>
+<span class="tag">Future Lawyer / Nuclear Engineer</span>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+<div class="toggle">
+<label style="font-size:13px;color:var(--muted);">Light</label>
+<input id="mode" type="checkbox" />
+<div class="knob" aria-hidden="true"><div class="dot"></div></div>
+</div>
+<div class="muted" style="font-size:13px">Last updated: <strong>2025-11-21</strong></div>
+</div>
+</header>
+
+
+<div class="grid">
+<section>
+<article class="card mb">
+<div class="section-title"><h2>About Me</h2></div>
+<p class="muted">I'm a 14-year-old sophomore at Riverside High School. I enjoy learning — especially math and science — and I take part in my school's archery program. Outside of school I go hunting with family and friends. In the future I am interested in becoming either a lawyer or a nuclear engineer.</p>
+</article>
+
+
+<article class="card mb">
+<div class="section-title"><h2>Skills &amp; Interests</h2></div>
+<ul>
+<li>Strong interest in algebra, geometry, and physics</li>
+<li>Teamwork and focus from archery practice</li>
+<li>Public speaking and debate (interested for law)</li>
+<li>Curiosity about engineering, energy, and problem-solving</li>
+</ul>
+</article>
+
+
+<article class="card mb">
+<div class="section-title"><h2>School Activities</h2></div>
+<ul>
+<li>Archery — Riverside High School team</li>
+<li>Hunting (recreational / family activity)</li>
+<li>Class projects in math and science</li>
+</ul>
+</article>
+
+
+<article class="card">
+<div class="section-title"><h2>Goals</h2></div>
+<ul>
+<li>Short-term: Improve archery form and grades in math/science</li>
+<li>Long-term: Study law or nuclear engineering in college</li>
+</ul>
+</article>
+</section>
+
+
+<aside>
+<div class="card mb">
+<div class="section-title"><h2>Quick Profile</h2></div>
+<p class="muted mb"><strong>Age:</strong> 14<br><strong>School:</strong> Riverside High School • Sophomore</p>
+<div class="mb"><div class="muted">Math &amp; Science</div><div class="progress" aria-hidden="true" title="interest"><i style="width:85%"></i></div></div>
+<div class="mb"><div class="muted">Interest in Law</div><div class="progress" aria-hidden="true"><i style="width:60%"></i></div></div>
+<div class="mb"><div class="muted">Interest in Nuclear Engineering</div><div class="progress" aria-hidden="true"><i style="width:70%"></i></div></div>
+<div class="section-title"><h2>Contact</h2></div>
+<p class="muted">Ask a parent/guardian before sharing personal contact info online. This page is a public-friendly summary you can safely share in class or with friends.</p>
+</div>
+
+
+<div class="card">
+<div class="section-title"><h2>Achievements</h2></div>
+<ul>
+<li>Selected for school archery team</li>
+<li>High marks on recent math quiz</li>
+</ul>
+</div>
+</aside>
+</div>
+
+
+<footer>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div class="muted">Made for class and portfolio — change any section to match you exactly.</div>
+<div class="actions"><button class="btn" id="editBtn">Edit Content</button><button class="btn primary" id="downloadBtn">Download HTML</button></div>
+</div>
+</footer>
+</main>
+
+
+<script>
+// Light/dark toggle (simple)
+const mode = document.getElementById('mode');
+mode.addEventListener('change', ()=>{
+if(mode.checked){
+document.documentElement.style.setProperty('--bg','#f7f9fc');
+document.documentElement.style.setProperty('--card','#ffffff');
+document.documentElement.style.setProperty('--muted','#516374');
+document.documentElement.style.setProperty('--accent','#60a5fa');
+document.body.style.color = '#071431';
+} else {
+document.documentElement.style.removeProperty('--bg');
+document.documentElement.style.removeProperty('--card');
+document.documentElement.style.removeProperty('--muted');
+document.documentElement.style.removeProperty('--accent');
+document.body.style.color = '';
+}
+});
+
+
+// Download the current HTML
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+const blob = new Blob([html], {type: 'text/html'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url; a.download = 'about-me.html';
+document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+
+// Edit: simple inline prompt to change the headline
+document.getElementById('editBtn').addEventListener('click', ()=>{
+const newHeadline = prompt('Change headline (e.g. "Hi — I\'m Jackson")','Hi — I\'m a Riverside High sophomore');
+if(newHeadline !== null){ document.querySelector('header h1').textContent = newHeadline; }
+});
+</script>
+</body>
+</html>
